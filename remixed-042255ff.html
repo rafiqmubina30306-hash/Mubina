@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mubina J — Horticulture Professional</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --soil: #2d1f0e;
+    --moss: #3a5a2c;
+    --sage: #7a9e6e;
+    --leaf: #a8c99a;
+    --cream: #f5f0e8;
+    --parchment: #ede6d6;
+    --terracotta: #c07850;
+    --gold: #b8922a;
+    --white: #faf8f4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--soil);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(250, 248, 244, 0.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(45,31,14,0.08);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--moss);
+    letter-spacing: 0.02em;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--soil);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--moss); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    background: var(--moss);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 5rem 5rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: rgba(168,201,154,0.15);
+  }
+  .hero-left::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -80px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(184,146,42,0.1);
+  }
+  .hero-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--leaf);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    color: var(--white);
+    line-height: 1.05;
+    margin-bottom: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    color: var(--leaf);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+  .hero-bio {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.82);
+    max-width: 400px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+  .hero-contact {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 1s forwards;
+  }
+  .hero-contact a {
+    color: var(--leaf);
+    text-decoration: none;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.3s;
+  }
+  .hero-contact a:hover { color: var(--white); }
+
+  .hero-right {
+    background: var(--cream);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 5rem;
+    position: relative;
+  }
+  .hero-illustration {
+    width: 100%;
+    max-width: 420px;
+    opacity: 0;
+    animation: fadeIn 1.2s 0.8s forwards;
+  }
+
+  /* STATS STRIP */
+  .stats-strip {
+    background: var(--soil);
+    display: flex;
+    justify-content: center;
+    gap: 0;
+  }
+  .stat-item {
+    padding: 2.5rem 4rem;
+    text-align: center;
+    border-right: 1px solid rgba(245,240,232,0.1);
+    opacity: 0;
+    animation: fadeUp 0.6s forwards;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-item:nth-child(1) { animation-delay: 0.1s; }
+  .stat-item:nth-child(2) { animation-delay: 0.2s; }
+  .stat-item:nth-child(3) { animation-delay: 0.3s; }
+  .stat-item:nth-child(4) { animation-delay: 0.4s; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--gold);
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.78rem;
+    color: rgba(245,240,232,0.6);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+  }
+
+  /* SECTIONS */
+  section { padding: 7rem 8rem; }
+
+  .section-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    color: var(--soil);
+    line-height: 1.15;
+    margin-bottom: 3rem;
+  }
+  .section-title span { color: var(--moss); font-style: italic; }
+
+  /* EXPERIENCE */
+  .experience { background: var(--white); }
+  .exp-grid { display: grid; gap: 2rem; }
+  .exp-card {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 2rem;
+    padding: 2.5rem;
+    background: var(--parchment);
+    border-radius: 4px;
+    border-left: 4px solid var(--sage);
+    transition: border-color 0.3s, transform 0.3s;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s, transform 0.5s, border-color 0.3s;
+  }
+  .exp-card.visible { opacity: 1; transform: translateY(0); }
+  .exp-card:hover { border-color: var(--moss); }
+  .exp-date {
+    font-size: 0.82rem;
+    color: var(--terracotta);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    padding-top: 0.2rem;
+  }
+  .exp-org {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--soil);
+    margin-bottom: 0.3rem;
+  }
+  .exp-role {
+    font-size: 0.85rem;
+    color: var(--sage);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 1rem;
+  }
+  .exp-points { list-style: none; }
+  .exp-points li {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: #4a3b2a;
+    padding-left: 1.2rem;
+    position: relative;
+    margin-bottom: 0.5rem;
+  }
+  .exp-points li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--sage);
+    font-size: 0.8rem;
+  }
+
+  /* EDUCATION */
+  .education { background: var(--moss); }
+  .education .section-title { color: var(--white); }
+  .education .section-tag { color: var(--leaf); }
+  .edu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .edu-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(168,201,154,0.25);
+    padding: 2.5rem;
+    border-radius: 4px;
+    transition: background 0.3s, transform 0.3s;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  .edu-card.visible { opacity: 1; transform: translateY(0); }
+  .edu-card:hover { background: rgba(255,255,255,0.12); transform: translateY(-4px); }
+  .edu-degree {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+  .edu-inst { font-size: 0.85rem; color: var(--leaf); margin-bottom: 1rem; }
+  .edu-score {
+    font-size: 2.2rem;
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  .edu-year { font-size: 0.8rem; color: rgba(245,240,232,0.5); }
+  .edu-badge {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.3rem 0.8rem;
+    background: var(--gold);
+    color: var(--soil);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-radius: 2px;
+  }
+
+  /* PROJECT */
+  .project-section { background: var(--cream); }
+  .project-card {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 4rem;
+    align-items: center;
+    background: var(--white);
+    padding: 3.5rem;
+    border-radius: 4px;
+    box-shadow: 0 4px 40px rgba(45,31,14,0.06);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+  .project-card.visible { opacity: 1; transform: translateY(0); }
+  .project-icon-wrap {
+    background: var(--moss);
+    border-radius: 4px;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .project-icon-wrap svg { width: 80px; height: 80px; opacity: 0.8; }
+  .project-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 0.8rem;
+  }
+  .project-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--soil);
+    margin-bottom: 1rem;
+    line-height: 1.3;
+  }
+  .project-desc {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: #5a4a38;
+    margin-bottom: 1.5rem;
+  }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .tag {
+    padding: 0.3rem 0.9rem;
+    background: var(--parchment);
+    border: 1px solid var(--sage);
+    color: var(--moss);
+    font-size: 0.78rem;
+    border-radius: 2px;
+    letter-spacing: 0.05em;
+  }
+
+  /* SKILLS */
+  .skills-section { background: var(--parchment); }
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+  .skill-group-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--soil);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 2px solid var(--sage);
+  }
+  .skill-pill-wrap { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+  .skill-pill {
+    padding: 0.55rem 1.2rem;
+    background: var(--white);
+    border: 1.5px solid rgba(58,90,44,0.2);
+    color: var(--soil);
+    font-size: 0.85rem;
+    border-radius: 100px;
+    transition: all 0.3s;
+    cursor: default;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 0.4s, transform 0.4s, background 0.3s, border-color 0.3s;
+  }
+  .skill-pill.visible { opacity: 1; transform: scale(1); }
+  .skill-pill:hover { background: var(--moss); color: var(--white); border-color: var(--moss); }
+  .soft-pill {
+    padding: 0.55rem 1.2rem;
+    background: var(--moss);
+    color: var(--white);
+    font-size: 0.85rem;
+    border-radius: 100px;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 0.4s, transform 0.4s;
+  }
+  .soft-pill.visible { opacity: 1; transform: scale(1); }
+
+  /* CERTIFICATIONS */
+  .certs-section { background: var(--soil); }
+  .certs-section .section-title { color: var(--white); }
+  .certs-section .section-tag { color: var(--gold); }
+  .certs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+  .cert-card {
+    padding: 1.8rem;
+    border: 1px solid rgba(184,146,42,0.25);
+    border-radius: 4px;
+    transition: border-color 0.3s, background 0.3s;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.4s, transform 0.4s, border-color 0.3s;
+  }
+  .cert-card.visible { opacity: 1; transform: translateY(0); }
+  .cert-card:hover { border-color: var(--gold); background: rgba(184,146,42,0.05); }
+  .cert-icon { font-size: 1.5rem; margin-bottom: 0.8rem; }
+  .cert-name { font-size: 0.9rem; color: var(--cream); line-height: 1.5; }
+
+  /* LANGUAGES */
+  .lang-section { background: var(--cream); padding: 5rem 8rem; }
+  .lang-grid { display: flex; gap: 2rem; margin-top: 2rem; }
+  .lang-card {
+    padding: 2rem 3rem;
+    background: var(--white);
+    border-radius: 4px;
+    text-align: center;
+    box-shadow: 0 2px 20px rgba(45,31,14,0.06);
+    min-width: 160px;
+  }
+  .lang-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--soil);
+    margin-bottom: 0.5rem;
+  }
+  .lang-level {
+    font-size: 0.78rem;
+    color: var(--sage);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .lang-dots { display: flex; justify-content: center; gap: 4px; margin-top: 0.8rem; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sage); }
+  .dot.empty { background: var(--parchment); border: 1.5px solid var(--sage); }
+
+  /* FOOTER */
+  footer {
+    background: var(--moss);
+    padding: 3rem 8rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--white);
+  }
+  .footer-contact { display: flex; gap: 2rem; }
+  .footer-contact a {
+    color: var(--leaf);
+    text-decoration: none;
+    font-size: 0.88rem;
+    transition: color 0.3s;
+  }
+  .footer-contact a:hover { color: var(--white); }
+  .footer-copy { font-size: 0.78rem; color: rgba(245,240,232,0.4); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    nav { padding: 1rem 2rem; }
+    .nav-links { gap: 1.2rem; }
+    section, footer, .lang-section { padding: 4rem 2rem; }
+    .edu-grid, .certs-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .project-card { grid-template-columns: 1fr; }
+    .stats-strip { flex-wrap: wrap; }
+    .stat-item { width: 50%; border-right: none; border-bottom: 1px solid rgba(245,240,232,0.1); }
+    .exp-card { grid-template-columns: 1fr; gap: 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Mubina J.</div>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#project">Research</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <p class="hero-eyebrow">🌱 Horticulture Professional</p>
+    <h1 class="hero-name">Mubina J.</h1>
+    <p class="hero-title">B.Sc (Hons) Horticulture · Department Topper</p>
+    <p class="hero-bio">
+      Motivated horticulture graduate from Tamil Nadu Agricultural University with hands-on expertise in protected cultivation, landscaping, organic farming, and nursery management. Bridging horticultural science with real-world farm operations.
+    </p>
+    <div class="hero-contact" id="contact">
+      <a href="mailto:rafiqmubina30306@gmail.com">✉ rafiqmubina30306@gmail.com</a>
+      <a href="tel:+918248692587">✆ +91-8248692587</a>
+      <a>📍 Kanchipuram, Tamil Nadu</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <svg class="hero-illustration" viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Background circle -->
+      <circle cx="210" cy="210" r="200" fill="#3a5a2c" opacity="0.08"/>
+      <circle cx="210" cy="210" r="160" fill="#3a5a2c" opacity="0.06"/>
+      <!-- Large plant -->
+      <ellipse cx="210" cy="360" rx="80" ry="12" fill="#2d1f0e" opacity="0.12"/>
+      <rect x="203" y="220" width="14" height="140" rx="7" fill="#7a9e6e"/>
+      <!-- Main leaves -->
+      <path d="M210 280 Q160 240 140 190 Q180 210 210 260" fill="#3a5a2c"/>
+      <path d="M210 280 Q260 240 280 190 Q240 210 210 260" fill="#3a5a2c"/>
+      <path d="M210 240 Q150 190 130 140 Q175 170 210 230" fill="#a8c99a"/>
+      <path d="M210 240 Q270 190 290 140 Q245 170 210 230" fill="#a8c99a"/>
+      <!-- Top bloom -->
+      <circle cx="210" cy="160" r="45" fill="#a8c99a"/>
+      <circle cx="210" cy="160" r="30" fill="#7a9e6e"/>
+      <circle cx="210" cy="160" r="16" fill="#b8922a" opacity="0.8"/>
+      <!-- Decorative dots -->
+      <circle cx="140" cy="160" r="8" fill="#c07850" opacity="0.5"/>
+      <circle cx="280" cy="160" r="8" fill="#c07850" opacity="0.5"/>
+      <circle cx="160" cy="110" r="5" fill="#b8922a" opacity="0.4"/>
+      <circle cx="260" cy="110" r="5" fill="#b8922a" opacity="0.4"/>
+      <!-- Small leaves around -->
+      <path d="M155 200 Q120 180 100 155 Q135 168 155 195" fill="#7a9e6e" opacity="0.6"/>
+      <path d="M265 200 Q300 180 320 155 Q285 168 265 195" fill="#7a9e6e" opacity="0.6"/>
+      <!-- Decorative lines -->
+      <line x1="80" y1="300" x2="340" y2="300" stroke="#3a5a2c" stroke-width="1" opacity="0.2"/>
+      <line x1="60" y1="320" x2="360" y2="320" stroke="#3a5a2c" stroke-width="1" opacity="0.1"/>
+      <!-- Floating elements -->
+      <circle cx="90" cy="130" r="4" fill="#a8c99a" opacity="0.4"/>
+      <circle cx="330" cy="130" r="4" fill="#a8c99a" opacity="0.4"/>
+      <circle cx="70" cy="200" r="3" fill="#b8922a" opacity="0.3"/>
+      <circle cx="350" cy="200" r="3" fill="#b8922a" opacity="0.3"/>
+    </svg>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="stat-item">
+    <span class="stat-num">8.41</span>
+    <span class="stat-label">CGPA · TNAU</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">4+</span>
+    <span class="stat-label">Internships</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">100+</span>
+    <span class="stat-label">Farmers Trained</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">#1</span>
+    <span class="stat-label">Dept Topper</span>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <p class="section-tag">What I've Done</p>
+  <h2 class="section-title">Professional <span>Experience</span></h2>
+  <div class="exp-grid">
+
+    <div class="exp-card">
+      <div class="exp-date">Aug – Dec 2025<br>RHWE Programme</div>
+      <div>
+        <div class="exp-org">Tamil Nadu Agricultural University, Periyakulam</div>
+        <div class="exp-role">Rural Horticultural Work Experience</div>
+        <ul class="exp-points">
+          <li>Onboarded 100+ farmers through structured field demonstrations on technology adoption.</li>
+          <li>Completed AutoCAD training with focus on landscape design and garden planning.</li>
+          <li>Executed project work on Bee Keeping and Protected Cultivation of Cucumber, Grafted Tomato, and Grafted Brinjal under greenhouse conditions.</li>
+          <li>Completed certification in Environmental Pollution and its Management.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-date">Jan 2026<br>Internship</div>
+      <div>
+        <div class="exp-org">Sri Saravana Cold Storage, Shanarpatti</div>
+        <div class="exp-role">Intern – Post-Harvest Management</div>
+        <ul class="exp-points">
+          <li>Learned cold storage techniques for tamarind, grains, and garlic.</li>
+          <li>Studied methods to extend post-harvest shelf life and support farmers during off-season market conditions.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-date">Dec 2025<br>Internship</div>
+      <div>
+        <div class="exp-org">Sri Ellammal Coirs – Cocopeat Manufacturer & Exporter</div>
+        <div class="exp-role">Intern – Soilless Cultivation</div>
+        <ul class="exp-points">
+          <li>Learned end-to-end manufacturing process and global export of cocopeat.</li>
+          <li>Gained insight into cocopeat as a growing medium for soilless and hydroponic cultivation systems.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-date">Jan 2026<br>Internship</div>
+      <div>
+        <div class="exp-org">Shanthigram Dairy Promotion (NGO), Idayapatti</div>
+        <div class="exp-role">Intern – Rural Cooperative</div>
+        <ul class="exp-points">
+          <li>Studied dairy product manufacturing, quality control, and inventory management.</li>
+          <li>Observed customer-focused distribution strategies in a rural cooperative setting.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="education" id="education">
+  <p class="section-tag">Academic Background</p>
+  <h2 class="section-title" style="color:var(--white)">Educational <span style="color:var(--leaf);font-style:italic">Qualifications</span></h2>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-degree">B.Sc (Hons) Horticulture</div>
+      <div class="edu-inst">Tamil Nadu Agricultural University</div>
+      <span class="edu-score">8.41</span>
+      <span class="edu-year">2022 – July 2026</span>
+      <div class="edu-badge">🏆 Department Topper</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree">Class XII</div>
+      <div class="edu-inst">Tamil Nadu State Board</div>
+      <span class="edu-score">91.6%</span>
+      <span class="edu-year">2020 · Top 3 in Class</span>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree">Class X</div>
+      <div class="edu-inst">Tamil Nadu State Board</div>
+      <span class="edu-score">81.3%</span>
+      <span class="edu-year">March 2020 · Top 3 in Class</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT -->
+<section class="project-section" id="project">
+  <p class="section-tag">Research Work</p>
+  <h2 class="section-title">Academic <span>Project</span></h2>
+  <div class="project-card">
+    <div class="project-icon-wrap">
+      <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="40" cy="35" r="22" fill="#a8c99a" opacity="0.4"/>
+        <circle cx="40" cy="35" r="14" fill="#7a9e6e" opacity="0.6"/>
+        <circle cx="40" cy="35" r="8" fill="#b8922a" opacity="0.8"/>
+        <rect x="37" y="57" width="6" height="18" rx="3" fill="#7a9e6e"/>
+        <path d="M40 65 Q30 58 24 50" stroke="#a8c99a" stroke-width="2" fill="none"/>
+        <path d="M40 65 Q50 58 56 50" stroke="#a8c99a" stroke-width="2" fill="none"/>
+      </svg>
+    </div>
+    <div>
+      <div class="project-label">Mar – Jul 2026 · TNAU</div>
+      <h3 class="project-title">Morphological and Physico-chemical Characterization of Sapota Genotypes</h3>
+      <p class="project-desc">
+        Conducted a systematic study evaluating diverse Sapota (Manilkara zapota) genotypes based on morphological traits and physico-chemical fruit quality parameters. Identified superior genotypes with high Total Soluble Solids (TSS) and favourable pulp-to-seed ratio for commercial cultivation. Developed practical skills in laboratory techniques, data recording, and scientific report writing.
+      </p>
+      <div class="project-tags">
+        <span class="tag">Morphology</span>
+        <span class="tag">Physico-chemical Analysis</span>
+        <span class="tag">TSS Measurement</span>
+        <span class="tag">Genotype Evaluation</span>
+        <span class="tag">Lab Techniques</span>
+        <span class="tag">Scientific Reporting</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-section" id="skills">
+  <p class="section-tag">Expertise</p>
+  <h2 class="section-title">Skills & <span>Competencies</span></h2>
+  <div class="skills-grid">
+    <div>
+      <div class="skill-group-title">Technical Skills</div>
+      <div class="skill-pill-wrap">
+        <span class="skill-pill">Horticulture & Agronomy</span>
+        <span class="skill-pill">Landscaping</span>
+        <span class="skill-pill">AutoCAD 2D</span>
+        <span class="skill-pill">Floriculture</span>
+        <span class="skill-pill">Nursery Management</span>
+        <span class="skill-pill">Organic Farming</span>
+        <span class="skill-pill">Protected Cultivation</span>
+        <span class="skill-pill">Farm Operations</span>
+        <span class="skill-pill">Post-Harvest Management</span>
+        <span class="skill-pill">Hydroponics</span>
+        <span class="skill-pill">Bee Keeping</span>
+      </div>
+    </div>
+    <div>
+      <div class="skill-group-title">Soft Skills</div>
+      <div class="skill-pill-wrap">
+        <span class="soft-pill">Leadership</span>
+        <span class="soft-pill">Communication</span>
+        <span class="soft-pill">Management Skills</span>
+        <span class="soft-pill">Team Collaboration</span>
+        <span class="soft-pill">NCC Discipline</span>
+        <span class="soft-pill">Field Demonstrations</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="certs-section" id="certifications">
+  <p class="section-tag">Achievements</p>
+  <h2 class="section-title">Certifications & <span style="color:var(--gold);font-style:italic">Training</span></h2>
+  <div class="certs-grid">
+    <div class="cert-card">
+      <div class="cert-icon">📐</div>
+      <div class="cert-name">AutoCAD – 2D Landscape Designs<br><span style="color:rgba(245,240,232,0.4);font-size:0.78rem;">CADD Tech Edu</span></div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🌾</div>
+      <div class="cert-name">e-NAM (Electronic National Agriculture Market)</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🌍</div>
+      <div class="cert-name">Environmental Pollution and its Management<br><span style="color:rgba(245,240,232,0.4);font-size:0.78rem;">Online Certification</span></div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">❄️</div>
+      <div class="cert-name">Sri Saravana Cold Storage<br><span style="color:rgba(245,240,232,0.4);font-size:0.78rem;">Internship Certificate</span></div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🌱</div>
+      <div class="cert-name">Sri Ellammal Coirs – Cocopeat Mfg & Export<br><span style="color:rgba(245,240,232,0.4);font-size:0.78rem;">Internship Certificate</span></div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🥛</div>
+      <div class="cert-name">Shanthigram Dairy Products – NGO<br><span style="color:rgba(245,240,232,0.4);font-size:0.78rem;">Internship Certificate</span></div>
+    </div>
+    <div class="cert-card" style="grid-column: span 3; display:flex; align-items:center; gap:1.2rem;">
+      <div class="cert-icon" style="font-size:2rem;">🪖</div>
+      <div class="cert-name" style="font-size:1rem;">National Cadet Corps (NCC) — Active Cadet</div>
+    </div>
+  </div>
+</section>
+
+<!-- LANGUAGES -->
+<div class="lang-section">
+  <p class="section-tag">Languages</p>
+  <h2 class="section-title">Communication</h2>
+  <div class="lang-grid">
+    <div class="lang-card">
+      <div class="lang-name">Tamil</div>
+      <div class="lang-dots">
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      </div>
+      <div class="lang-level">Read · Write · Speak</div>
+    </div>
+    <div class="lang-card">
+      <div class="lang-name">English</div>
+      <div class="lang-dots">
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      </div>
+      <div class="lang-level">Read · Write · Speak</div>
+    </div>
+    <div class="lang-card">
+      <div class="lang-name">Hindi</div>
+      <div class="lang-dots">
+        <div class="dot"></div><div class="dot"></div><div class="dot empty"></div>
+      </div>
+      <div class="lang-level">Read · Write</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-name">Mubina J.</div>
+    <div class="footer-copy" style="margin-top:0.4rem;">B.Sc (Hons) Horticulture · TNAU</div>
+  </div>
+  <div class="footer-contact">
+    <a href="mailto:rafiqmubina30306@gmail.com">rafiqmubina30306@gmail.com</a>
+    <a href="tel:+918248692587">+91-8248692587</a>
+    <a>Kanchipuram, TN</a>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 100);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.exp-card, .edu-card, .project-card, .skill-pill, .soft-pill, .cert-card').forEach(el => {
+    observer.observe(el);
+  });
+
+  // Stagger skill pills
+  document.querySelectorAll('.skill-pill, .soft-pill').forEach((pill, i) => {
+    pill.style.transitionDelay = `${i * 0.05}s`;
+  });
+</script>
+</body>
+</html>
